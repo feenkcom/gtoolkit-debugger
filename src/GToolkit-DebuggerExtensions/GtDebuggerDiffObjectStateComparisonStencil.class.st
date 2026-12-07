@@ -47,11 +47,12 @@ GtDebuggerDiffObjectStateComparisonStencil >> createDiffContainer [
 
 { #category : #accessing }
 GtDebuggerDiffObjectStateComparisonStencil >> createFromLabel [
-	^ BrLabel new 
-		aptitude: BrGlamorousLabelAptitude; 
+	| aLabel |
+	aLabel := BrLabel new aptitude: BrGlamorousLabelAptitude.
+	^ aLabel
 		text: (self fullFromLabelText asRopedText glamorousCodeSmallSize
-			foreground: BrGlamorousColors defaultButtonTextColor);
-	 	hMatchParent
+				foreground: aLabel theme label defaultTextForeground);
+		hMatchParent
 ]
 
 { #category : #accessing }
@@ -61,27 +62,22 @@ GtDebuggerDiffObjectStateComparisonStencil >> createFromStateElement [
 
 { #category : #accessing }
 GtDebuggerDiffObjectStateComparisonStencil >> createPanesDiffContent [
-
 	| leftElement rightElement |
 	leftElement := self createFromStateElement.
 	rightElement := self createToStateElement.
-	
-	leftElement 
-		margin: (BlInsets all: 10);
-		geometry: (BlRoundedRectangleGeometry cornerRadius: 4);
-		border: (BlBorder paint: (Color gray alpha: 0.2) width: 1).
-	rightElement 
-		margin: (BlInsets all: 10);
-		geometry: (BlRoundedRectangleGeometry cornerRadius: 4);
-		border: (BlBorder paint: (Color gray alpha: 0.2) width: 1).
-
-	^ BrHorizontalPane new 
+	{leftElement.
+		rightElement}
+		do: [ :each | 
+			each
+				margin: (BlInsets all: 10);
+				geometry: (BlRoundedRectangleGeometry cornerRadius: 4);
+				border: (BlBorder paint: each theme default subtleBorderColor width: 1) ].
+	^ BrHorizontalPane new
 		hMatchParent;
-		"vFitContentLimited;"
 		vMatchParent;
 		addChild: leftElement;
 		addChild: rightElement;
-		yourself
+		yourself	"vFitContentLimited;"
 ]
 
 { #category : #accessing }
@@ -100,11 +96,12 @@ GtDebuggerDiffObjectStateComparisonStencil >> createPanesDiffElement [
 
 { #category : #accessing }
 GtDebuggerDiffObjectStateComparisonStencil >> createToLabel [
-	^ BrLabel new 
-		aptitude: BrGlamorousLabelAptitude;
+	| aLabel |
+	aLabel := BrLabel new aptitude: BrGlamorousLabelAptitude.
+	^ aLabel
 		text: (self fullToLabelText asRopedText glamorousCodeSmallSize
-				foreground: BrGlamorousColors defaultButtonTextColor);
-	 	hMatchParent 
+				foreground: aLabel theme label defaultTextForeground);
+		hMatchParent
 ]
 
 { #category : #accessing }

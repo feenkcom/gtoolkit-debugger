@@ -26,18 +26,24 @@ GtDebuggerStackElementOnUpdateSessionSignal >> debuggingSessionStack [
 { #category : #'as yet unclassified' }
 GtDebuggerStackElementOnUpdateSessionSignal >> gtDebuggingSessionStackFor: aView [
 	<gtView>
+	| itemText |
+	itemText := [ :anItem :aForeground | 
+		anItem isContext
+			ifTrue: [ anItem ]
+			ifFalse: [ anItem name asRopedText
+					append: ' := ' asRopedText;
+					foreground: aForeground;
+					append: anItem description ] ].
 	^ aView tree
-		title: 'Debugging Stack';
+		title: 'Debugging stack';
 		items: [ self debuggingSessionStack ifNil: [ #() ] ];
 		priority: 1;
 		children: [ :anItem | anItem isContext ifTrue: [ anItem gtVariables ] ifFalse: [ #() ] ];
-		itemText: [ :anItem | 
-			anItem isContext
-				ifTrue: [ anItem ]
-				ifFalse: [ anItem name asRopedText
-						append: ' := ' asRopedText;
-						foreground: BrGlamorousColors disabledButtonTextColor;
-						append: anItem description ] ];
+		itemText: [ :anItem | itemText value: anItem value: BlTheme default label metadataTextForeground ];
+		itemDataBinder: [ :aLabel :anItem | 
+			aLabel
+				text: (itemText value: anItem value: aLabel theme label metadataTextForeground)
+						gtDisplayText asRopedText ];
 		send: [ :anItem | anItem isContext ifTrue: [ anItem ] ifFalse: [ anItem value ] ]
 ]
 

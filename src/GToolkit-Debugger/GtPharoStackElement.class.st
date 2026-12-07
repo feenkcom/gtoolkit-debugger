@@ -91,7 +91,7 @@ GtPharoStackElement >> buildReceiversIndex [
 		headerElementStencil: [ BrLabel new
 				margin: (BlInsets top: 10);
 				beSmallSize;
-				aptitude: (BrGlamorousLabelAptitude new foreground: Color gray) ];
+				aptitude: BrGlamorousMetadataLabelAptitude ];
 		headerDataBinder: [ :label :each | label text: (self receiverTextFor: each domainObject) ].
 	list
 		when: BrSelectionChanged
@@ -105,7 +105,6 @@ GtPharoStackElement >> buildStackIndex [
 	indexList := GtPharoStackIndexStencil new asElement.
 	indexList
 		addAptitude: BrGlamorousWithHorizontalResizerAptitude new beRight;
-		background: self theme default navigationBackground;
 		matchParent.
 	indexList
 		when: BrSelectionChanged
@@ -277,30 +276,29 @@ GtPharoStackElement >> newJumpToStackBottomWarningContentFor: aButton [
 		padding: (BlInsets all: 10);
 		cellSpacing: 5;
 		addChild: (BrLabel new
-			aptitude: BrGlamorousLabelAptitude new glamorousRegularFont;
-			text: ('Stack is ' , depth asStringWithCommas , ' frames deep.'));
+				aptitude: BrGlamorousLabelAptitude new glamorousRegularFont;
+				text: 'Stack is ' , depth asStringWithCommas , ' frames deep.');
 		addChild: (BrLabel new
-			aptitude: BrGlamorousLabelAptitude new glamorousRegularFont;
-			text: ('This operation will be slow. Proceed?' asRopedText foreground: Color gray));
+				aptitude: BrGlamorousLabelAptitude new glamorousRegularFont;
+				text: ('This operation will be slow. Proceed?' asRopedText
+						foreground: self theme label summaryTextForeground));
 		addChild: (BrHorizontalPane new
-			hFitContent;
-			vFitContent;
-			cellSpacing: 5;
-			addChild: (BrButton new
-				aptitude: BrGlamorousButtonWithIconAndLabelAptitude;
-				icon: BrGlamorousVectorIcons accept;
-				label: 'Jump';
-				beTinySize;
-				action: [
-					aButton dispatchEvent: BrDropdownHideWish new.
-					self jumpToBottomFrom: aButton ]);
-			addChild: (BrButton new
-				aptitude: BrGlamorousButtonWithIconAndLabelAptitude;
-				icon: BrGlamorousVectorIcons cancel;
-				label: 'Cancel';
-				beTinySize;
-				action: [
-					aButton dispatchEvent: BrDropdownHideWish new ]))
+				hFitContent;
+				vFitContent;
+				cellSpacing: 5;
+				addChild: (BrButton new
+						aptitude: BrGlamorousButtonWithIconAndLabelAptitude;
+						icon: BrGlamorousVectorIcons accept;
+						label: 'Jump';
+						beTinySize;
+						action: [ aButton dispatchEvent: BrDropdownHideWish new.
+							self jumpToBottomFrom: aButton ]);
+				addChild: (BrButton new
+						aptitude: BrGlamorousButtonWithIconAndLabelAptitude;
+						icon: BrGlamorousVectorIcons cancel;
+						label: 'Cancel';
+						beTinySize;
+						action: [ aButton dispatchEvent: BrDropdownHideWish new ]))
 ]
 
 { #category : #accessing }
@@ -341,8 +339,7 @@ GtPharoStackElement >> receiverTextFor: receiver [
 	objectString := self safePrintStringFor: receiver.
 	^ classString = objectString
 		ifTrue: [ classString asRopedText ]
-		ifFalse: [ classString asRopedText
-				, ((' (' , objectString , ')') asRopedText foreground: Color gray) ]
+		ifFalse: [ (classString , ' (' , objectString , ')') asRopedText ]
 ]
 
 { #category : #accessing }

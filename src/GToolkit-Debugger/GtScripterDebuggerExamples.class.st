@@ -778,6 +778,18 @@ GtScripterDebuggerExamples >> scripterClickOnHeaderProviderClassName2 [
 	^ scripter
 ]
 
+{ #category : #examples }
+GtScripterDebuggerExamples >> scripterOnALongMethod [
+	<gtExample>
+	<return: #BlScripter>
+	| aDebugger |
+	aDebugger := self
+			debuggerOn: [ GtPharoDummyOneObject new longMethod ]
+			stoppingAt: [ :aContext | aContext selector = #longMethod ].
+	5 timesRepeat: [ aDebugger debugSession stepOver ].
+	^ BlScripter new element: aDebugger
+]
+
 { #category : #'examples - embedded method' }
 GtScripterDebuggerExamples >> scripterOnCallToMethodWithQuickReturn [
 	<gtExample>
@@ -1412,13 +1424,8 @@ GtScripterDebuggerExamples >> scripterStepOverInALongMethod [
 
 	<gtExample>
 	<return: #BlScripter>
-	| aDebugger aScripter |
-	aDebugger := self
-			debuggerOn: [ GtPharoDummyOneObject new longMethod ]
-			stoppingAt: [ :context | context selector = #longMethod ].
-	5 timesRepeat: [ aDebugger debugSession stepOver ].
-	aScripter := BlScripter new.
-	aScripter element: aDebugger.
+	| aScripter |
+	aScripter := self scripterOnALongMethod.
 
 	self setInitialStackListPositionWithScripter: aScripter.
 	self scrollStackListWithScripter: aScripter.

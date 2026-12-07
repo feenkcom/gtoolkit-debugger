@@ -11,12 +11,10 @@ Class {
 { #category : #utils }
 GtDebuggerExecuteActionButton >> computeBackgroundColor [
 	^ self debuggingAction canBeDirectlyRun
-		ifTrue: [ 
-				Color white]
-		ifFalse: [
-				"If the action cannot be directly run we mark it as disabled,
-				even if it runnning could be enforced"
-				self theme button disabledBackgroundColor  ]
+		ifTrue: [ self theme button defaultBackground ]
+		ifFalse: [  "If the action cannot be directly run we mark it as disabled,
+			even if running it could be enforced"self
+				theme button disabledBackgroundColor ]
 ]
 
 { #category : #utils }

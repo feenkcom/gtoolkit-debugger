@@ -95,18 +95,13 @@ GtBytecodeDebugger >> bytecodesPane [
 
 { #category : #formatting }
 GtBytecodeDebugger >> formatBytecode: aBytecode [
-	| formattedCode |
-
-	formattedCode := aBytecode printString asRopedText.
-	formattedCode foreground: Smalltalk ui theme textColor.
-
-	self selectedContext pc = aBytecode offset
-		ifTrue: [ formattedCode italic ]. 
-
-	self selectedContext pc > aBytecode offset
-		ifTrue: [ formattedCode foreground: Color gray ].
-
-	^ formattedCode
+	| aText aForeground |
+	aForeground := self selectedContext pc > aBytecode offset
+			ifTrue: [ self theme label metadataTextForeground ]
+			ifFalse: [ self theme editor defaultTextForeground ].
+	aText := aBytecode printString asRopedText foreground: aForeground.
+	self selectedContext pc = aBytecode offset ifTrue: [ aText italic ].
+	^ aText
 ]
 
 { #category : #initialization }

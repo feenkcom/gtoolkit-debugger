@@ -59,45 +59,33 @@ GtZnClientExceptionRetryElement >> createPlayButton [
 
 { #category : #'building widgets' }
 GtZnClientExceptionRetryElement >> createRedirectCountLabel [
-	^ BrLabel new 
+	| aLabel |
+	aLabel := BrLabel new.
+	^ aLabel
 		text: self editLabelText;
-		aptitude: (BrGlamorousLabelAptitude new 
-			foreground: Color gray;
-			fontSize: 12)
+		aptitude: (BrGlamorousLabelAptitude new
+				foreground: aLabel theme label metadataTextForeground;
+				fontSize: 12)
 ]
 
 { #category : #'building widgets' }
 GtZnClientExceptionRetryElement >> createRedirectsCountEditorElement [
 	| newEditorElement |
-	
-	newEditorElement := BrEditor new
-		aptitude: BrGlamorousRegularEditorAptitude new .
-	
-	newEditorElement 
+	newEditorElement := BrEditor new aptitude: BrGlamorousRegularEditorAptitude new.
+	newEditorElement
 		hExact: 75;
 		vFitContent;
 		geometry: (BlRoundedRectangleGeometry cornerRadius: 4).
-	
-	newEditorElement addAptitude: (BrStyleCommonAptitude new
-		default: [ :aStyle | 
-			aStyle border: (BlBorder 
-				paint: BrGlamorousColors disabledButtonBorderColor 
-				width: 1) ];
-		hovered: [ :aStyle | 
-			aStyle border: (BlBorder 
-				paint: BrGlamorousColors disabledButtonBorderColor 
-				width: 1) ];
-		focused: [ :aStyle | 
-			aStyle border: (BlBorder 
-				paint: BrGlamorousColors focusedEditorBorderColor 
-				width: 1) ]).
-				
-	newEditorElement 
-		when: BlFocusInEvent do: [ :anEvent | 
-			countEditorElement selecter all select ];
-		when: BlFocusOutEvent do: [ :anEvent | 
-			countEditorElement deselecter all deselect ].
-			
+	newEditorElement
+		addAptitude: (BrLazyStyleCommonAptitude new
+				default: [ :aStyle :aTheme | aStyle border: (BlBorder paint: aTheme editor borderColor width: 1) ];
+				hovered: [ :aStyle :aTheme | aStyle border: (BlBorder paint: aTheme editor borderColor width: 1) ];
+				focused: [ :aStyle :aTheme | aStyle border: (BlBorder paint: aTheme editor focusedBorderColor width: 1) ]).
+	newEditorElement
+		when: BlFocusInEvent
+			do: [ :anEvent | countEditorElement selecter all select ];
+		when: BlFocusOutEvent
+			do: [ :anEvent | countEditorElement deselecter all deselect ].
 	^ newEditorElement
 ]
 
