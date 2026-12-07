@@ -27,13 +27,11 @@ GtDebuggerBreakpointMenu >> actOnBreakpointRemovedFor: anAnnouncement [
 
 { #category : #aptitudes }
 GtDebuggerBreakpointMenu >> actionButtonLook [
-	^BrGlamorousButtonIconAptitude + BrGlamorousButtonLayoutAptitude
-		+ ((BrStyleCommonAptitude new)
-				default: [:aStyle | aStyle geometry: BlCircleGeometry new];
-				hovered: [:aStyle | aStyle background: BrGlamorousColors neutralBackgroundColor darker];
-				pressed: 
-						[:aStyle |
-						aStyle background: BrGlamorousColors neutralBackgroundColor darker darker])
+	^ BrGlamorousButtonIconAptitude + BrGlamorousButtonLayoutAptitude
+		+ (BrLazyStyleCommonAptitude new
+				default: [ :aStyle | aStyle geometry: BlCircleGeometry new ];
+				hovered: [ :aStyle :aTheme | aStyle background: aTheme button hoveredFadedBackgroundColor ];
+				pressed: [ :aStyle :aTheme | aStyle background: aTheme button pressedFadedBackgroundColor ])
 ]
 
 { #category : #private }

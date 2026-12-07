@@ -111,11 +111,11 @@ GtStackDebuggerElement >> buildContextVariablesList [
 GtStackDebuggerElement >> buildPaneElement [
 	^ BlElement new
 		layout: BlFrameLayout new;
-		constraintsDo: [ :c |
+		constraintsDo: [ :c | 
 			c horizontal matchParent.
 			c vertical matchParent.
 			c linear weight: 1 ];
-		border: (BlBorder paint: (Color lightGray alpha: 0.5))
+		border: (BlBorder paint: self theme default subtleBorderColor)
 ]
 
 { #category : #'building widgets' }
@@ -216,14 +216,12 @@ GtStackDebuggerElement >> initialize [
 { #category : #initialization }
 GtStackDebuggerElement >> initializePanes [
 	stackPane := self buildPaneElement.
-	codePane := self buildPaneElement
-		border: (BlBorder paint: self theme default subtleBorderColor).
+	codePane := self buildPaneElement.
 	detailsPane := self buildPaneElement.
 	self
-		addChildren:
-			{stackPane.
-			codePane.
-			detailsPane}
+		addChildren: {stackPane.
+				codePane.
+				detailsPane}
 ]
 
 { #category : #initialization }
