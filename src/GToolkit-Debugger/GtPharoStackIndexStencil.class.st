@@ -40,9 +40,9 @@ GtPharoStackIndexStencil class >> contextPackageText: aContext [
 GtPharoStackIndexStencil >> create [
 	| indexList |
 	indexList := BrColumnedList new
-			background: BrGlamorousColors neutralBackgroundColor;
 			rowStencil: BrGlamorousColumnedListSelectableRowElementStencilBuilder new;
 			matchParent.
+	indexList background: indexList theme default navigationBackground.
 	indexList column
 		title: 'Class';
 		matchParent;
@@ -55,8 +55,8 @@ GtPharoStackIndexStencil >> create [
 		dataBinder: methodDataBinder.
 	indexList column
 		title: 'Package';
-		cellStencil: labelBlock;
 		width: 100;
+		cellStencil: labelBlock;
 		dataBinder: packageDataBinder.
 	indexList
 		addAptitude: (BrColumnedListHeaderAptitude new
@@ -64,14 +64,14 @@ GtPharoStackIndexStencil >> create [
 					| label |
 					label := BrLabel new
 							aptitude: BrLabelAptitude;
-							margin: (BlInsets right: 8);
-							text: (aColumn title asRopedText
-									glamorousRegularFont;
-									fontSize: 12;
-									foreground: Color gray).
+							margin: (BlInsets right: 8).
+					label
+						text: (aColumn title asRopedText
+								glamorousRegularFont;
+								fontSize: 12;
+								foreground: label theme label metadataTextForeground).
 					aColumn columnWidth applyOn: label.
 					label ]).
-	
 	^ indexList
 ]
 

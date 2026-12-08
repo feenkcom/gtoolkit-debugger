@@ -108,16 +108,15 @@ GtAbstractExpandableDebuggerElement >> buildDetailsElement [
 { #category : #'building widgets' }
 GtAbstractExpandableDebuggerElement >> buildDetailsTabElement [
 	| compositeView tabGroup |
-	
 	compositeView := self collectDetailsPaneDebuggingViews.
-	
+
 	tabGroup := compositeView asElementDo: [ :e | e ].
 	tabGroup
 		matchParent;
-		background: Color white.
+		background: self theme default contentBackground.
 
 	self addDefaultTabsToGroup: tabGroup.
-			
+
 	^ tabGroup
 ]
 
@@ -212,17 +211,15 @@ GtAbstractExpandableDebuggerElement >> buildVariablesListElement [
 	list := BrGroupedList new.
 	list
 		margin: (BlInsets all: 10);
-		headerElementStencil: [ 
-			BrLabel new
+		headerElementStencil: [ BrLabel new
 				margin: (BlInsets top: 5);
-				aptitude: (BrGlamorousLabelAptitude new 
-						foreground: Color gray)
-					+ (BrStyleCommonAptitude new
-							default: [ :aStyle | 
-								aStyle
-									geometry: (BlRoundedRectangleGeometry 
-										cornerRadius: 4);
-									border: BlBorder empty ]) ];
+				aptitude: (BrGlamorousLabelAptitude new
+						foreground: self theme label metadataTextForeground)
+						+ (BrStyleCommonAptitude new
+								default: [ :aStyle | 
+									aStyle
+										geometry: (BlRoundedRectangleGeometry cornerRadius: 4);
+										border: BlBorder empty ]) ];
 		headerDataBinder: [ :aLabel :eachItem | 
 			aLabel viewModel model: eachItem domainObject.
 			aLabel text: eachItem domainObject ].
@@ -574,15 +571,15 @@ GtAbstractExpandableDebuggerElement >> updateDetailsPaneDebuggingViews [
 
 { #category : #'building widgets' }
 GtAbstractExpandableDebuggerElement >> updateRowElement: aRowElement withVariableNode: aVariableNode [
-	| aRawValue anErrorText anIconForm |
+	| aRawValue anErrorText anIconForm anErrorForeground |
+	anErrorForeground := aRowElement theme status errorTextForeground.
 	anIconForm := [ | aVariableValue |
 		aVariableValue := aVariableNode rawValue.
 		aVariableValue gtInspectorIcon
-			ifNil: [ aVariableValue class 
-				iconNamed: aVariableValue class systemIconName ] ]
+			ifNil: [ aVariableValue class iconNamed: aVariableValue class systemIconName ] ]
 			on: Error , Halt
 			do: [ :error | self iconNamed: #smallWarning ].
-	
+
 	(aRowElement childWithId: #varLabelId)
 		initializeWithIcon: anIconForm
 		label: aVariableNode key asString.
@@ -590,11 +587,11 @@ GtAbstractExpandableDebuggerElement >> updateRowElement: aRowElement withVariabl
 		on: Error
 		do: [ :error | 
 			anErrorText := aVariableNode errorMessage asRopedText
-					foreground: Color red ].
+					foreground: anErrorForeground ].
 	(aRowElement childWithId: #valueLabelId)
 		text: ([ anErrorText ifNil: [ aRawValue gtDisplayText asRopedText ] ]
 				on: Error , Halt
-				do: [ :error | error messageText asRopedText foreground: Color red ])
+				do: [ :error | error messageText asRopedText foreground: anErrorForeground ])
 ]
 
 { #category : #updating }

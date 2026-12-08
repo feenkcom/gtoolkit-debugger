@@ -235,55 +235,53 @@ GtDebuggerDevScripterCheckStep >> assertNextInstructionWillReturn [
 { #category : #'steps - checks' }
 GtDebuggerDevScripterCheckStep >> assertNormalExecutionStateForDebugActionWithId: aButtonId [
 	| step |
-	
-	step := self 
-		substeps2: 'Assert normal execution state for debug action with id ', aButtonId printString
-		do: [ :aSubStep |
-		
-			aSubStep assert
-				onParentStepTarget: aSubStep;
-				label: 'Assert debugging action state';
-				satisfies: [ :aButton | 
-					aButton debuggingAction canBeDirectlyRun and: [
-						aButton debuggingAction isRunnableDirectlyOrForced  ] ].
-		
-			aSubStep assert
-				onParentStepTarget: aSubStep;
-				label: 'Assert button is enabled';
-				satisfies: [ :aButton | 
-					aButton isEnabled ].
-					
-			aSubStep assert
-				onParentStepTarget: aSubStep;
-				label: 'Assert button background color';
-				satisfies: [ :aButton | 
-					| obtainedColor |
-					obtainedColor := (aButton background paint color class = BlThemeableColor) 
-						ifTrue: [aButton background paint color rawColor ]
-						ifFalse: [aButton background paint color].
-					 obtainedColor = Color white ].
-					 
-			aSubStep menuStep
-				onParentStepTarget: aSubStep;
-				displayTooltip.
-			
-			aSubStep do
-				onParentStepTarget: aSubStep;
-				block: [ :aButton | 
-					| expectedValue tooltipQuery |
-					expectedValue := aButton debuggingAction label .
-					tooltipQuery := (aButton space root query 
-						// BrMenuSteppedElement
-						// BrMenuTextLabelElement ) . 
-					self assert: tooltipQuery result size equals: 1.
-					
-					self assert: tooltipQuery result first labelText asString equals: expectedValue ] ].
-	
+	step := self
+			substeps2: 'Assert normal execution state for debug action with id '
+					, aButtonId printString
+			do: [ :aSubStep | 
+				aSubStep assert
+					onParentStepTarget: aSubStep;
+					label: 'Assert debugging action state';
+					satisfies: [ :aButton | 
+						aButton debuggingAction canBeDirectlyRun
+							and: [ aButton debuggingAction isRunnableDirectlyOrForced ] ].
+
+				aSubStep assert
+					onParentStepTarget: aSubStep;
+					label: 'Assert button is enabled';
+					satisfies: [ :aButton | aButton isEnabled ].
+
+				aSubStep assert
+					onParentStepTarget: aSubStep;
+					label: 'Assert button background color';
+					satisfies: [ :aButton | 
+						| aTheme |
+						aTheme := aButton theme.
+						(aButton background paint color blocResolveColorForTheme: aTheme)
+							= (aTheme button defaultBackground blocResolveColorForTheme: aTheme) ].
+
+				aSubStep menuStep
+					onParentStepTarget: aSubStep;
+					displayTooltip.
+
+				aSubStep do
+					onParentStepTarget: aSubStep;
+					block: [ :aButton | 
+						| expectedValue tooltipQuery |
+						expectedValue := aButton debuggingAction label.
+						tooltipQuery := aButton space root query // BrMenuSteppedElement
+								// BrMenuTextLabelElement.
+						self assert: tooltipQuery result size equals: 1.
+
+						self
+							assert: tooltipQuery result first labelText asString
+							equals: expectedValue ] ].
+
 	step
 		referenceSender;
 		// GtMoldableDebuggerToolbarElementId;
 		// aButtonId.
-	
+
 	^ step
 ]
 
